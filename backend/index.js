@@ -26,7 +26,20 @@ const db = getFirestore(appFirebase);
 
 const app = express();
 app.use(express.json());
-app.use(cors());
+
+const allowedOrigins = [
+  "https://www.ktp-bostonu.com",
+  "https://ktp-bostonu.com",
+  "https://www.ktpbostonu.com",
+  "https://ktpbostonu.com",
+  "http://localhost:5173",
+];
+
+app.use(cors({
+  origin: allowedOrigins, 
+  methods: ["GET", "POST", "PUT", "DELETE"],
+  allowedHeaders: ["Content-Type", "Authorization"],
+}));
 
 const PORT = process.env.APP_PORT;
 

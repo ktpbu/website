@@ -39,7 +39,8 @@ export default function Admin(){
 
         } catch (err) {
           setError("Login failed. Please try again.");
-          console.log(err)
+
+          console.log("Auth error: ", err)
         }
       };
 
