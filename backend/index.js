@@ -32,12 +32,12 @@ const allowedOrigins = [
   "https://ktp-bostonu.com",
   "https://www.ktpbostonu.com",
   "https://ktpbostonu.com",
-  "http://localhost:5173",
+  "http://localhost:5173"
 ];
 
 app.use(cors({
-  origin: allowedOrigins, 
-  methods: ["GET", "POST", "PUT", "DELETE"],
+  origin: allowedOrigins,
+  methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
   allowedHeaders: ["Content-Type", "Authorization"],
 }));
 
@@ -57,4 +57,6 @@ app.listen(PORT, () => {
   console.log(`App is listening to port: ${PORT}`);
 });
 
-export const api = onRequest(app);
+// Cloud Functions answers OPTIONS before Express. Without this, preflight
+// keeps the old single-origin allowlist even when Express CORS is updated.
+export const api = onRequest({ cors: allowedOrigins }, app);
